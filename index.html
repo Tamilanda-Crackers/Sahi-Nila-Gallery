@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahi Nila Gallery | Premium E-Commerce</title>
+    <link rel="stylesheet" href="styles.css?v=20">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Luxury Loading Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-logo">
+            <i class="fas fa-crown"></i>
+            <h1>Sahi Nila</h1>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="javascript:void(0)" onclick="goHome()">
+                <div class="logo-icon"><i class="fas fa-crown"></i></div>
+                <div class="logo-text">
+                    <h1>Sahi Nila</h1>
+                    <span>Premium Gallery</span>
+                </div>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="javascript:void(0)" onclick="goHome()"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#categories"><i class="fas fa-layer-group"></i> Collections</a></li>
+            <li><a href="#featured"><i class="fas fa-star"></i> Featured</a></li>
+        </ul>
+        <div class="nav-icons">
+            <!-- Live Search -->
+            <div class="inline-search">
+                <input type="text" id="live-search-input" placeholder="Search premium items..." class="search-input-inline">
+                <button class="search-btn-inline"><i class="fas fa-search"></i></button>
+            </div>
+            <!-- Wishlist Button with Badge -->
+            <button id="wishlist-nav-btn" class="nav-btn" title="Wishlist" onclick="openModal('wishlist-sidebar')">
+                <i class="fas fa-heart"></i>
+                <span id="wishlist-count" class="cart-badge" style="background: #e74c3c; color: #fff;">0</span>
+            </button>
+            <!-- Cart Button with Dynamic Badge -->
+            <button id="cart-btn" class="nav-btn" title="Cart" onclick="openModal('cart-sidebar')">
+                <i class="fas fa-shopping-bag"></i>
+                <span id="cart-count" class="cart-badge">0</span>
+            </button>
+            <button id="profile-btn" class="nav-btn" title="Profile" onclick="openModal('profile-modal')"><i class="fas fa-user"></i></button>
+            <button id="theme-toggle" class="nav-btn theme-btn" title="Toggle Dark/Light Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- WRAPPER FOR MAIN HOME PAGE CONTENT -->
+    <div id="main-view">
+        <!-- REDEFINED LUXURY HERO FRONT LOOK -->
+        <header id="home" class="hero">
+            <div class="hero-bg-overlay"></div>
+            <div class="hero-content glass-panel">
+                <span class="hero-subtitle"><i class="fas fa-crown"></i> Welcome to Sahi Nila Gallery</span>
+                <h2>Crafted for Perfection,<br><span>Curated for You</span></h2>
+                <p>Discover India's most exclusive collection of Certified Jewels, Luxury Home Decor, Royal Kitchenware, and Artisan Gifts.</p>
+
+                <div class="hero-cta-group">
+                    <a href="#categories" class="btn-primary"><i class="fas fa-compass"></i> Explore Collections</a>
+                    <a href="#reels" class="btn-secondary hero-reel-btn"><i class="fas fa-play-circle"></i> Watch Motion Reels</a>
+                </div>
+
+                <!-- Hero Quick Trust Stats -->
+                <div class="hero-stats-row">
+                    <div class="hero-stat-item">
+                        <strong>10,000+</strong>
+                        <span>Happy Clients</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat-item">
+                        <strong>100%</strong>
+                        <span>Certified Authentic</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat-item">
+                        <strong>4.9 ★★★★★</strong>
+                        <span>Top Rated Gallery</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section id="categories" class="categories-section">
+            <h3 class="section-title">Curated Collections</h3>
+            <div class="category-grid">
+                <div class="category-card 3d-hover" onclick="openCategory('Jewels')">
+                    <div class="image-wrapper pop-out">
+                        <img src="https://images.pexels.com/photos/2735970/pexels-photo-2735970.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Jewels">
+                    </div>
+                    <h4>Jewels</h4>
+                </div>
+                <div class="category-card 3d-hover" onclick="openCategory('Gifts')">
+                    <div class="image-wrapper pop-out">
+                        <img src="https://images.pexels.com/photos/264771/pexels-photo-264771.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Gifts">
+                    </div>
+                    <h4>Gifts</h4>
+                </div>
+                <div class="category-card 3d-hover" onclick="openCategory('Home')">
+                    <div class="image-wrapper pop-out">
+                        <img src="https://images.pexels.com/photos/1090638/pexels-photo-1090638.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Home Decor">
+                    </div>
+                    <h4>Home</h4>
+                </div>
+                <div class="category-card 3d-hover" onclick="openCategory('Kitchen')">
+                    <div class="image-wrapper pop-out">
+                        <img src="https://images.pexels.com/photos/3184183/pexels-photo-3184183.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Kitchen">
+                    </div>
+                    <h4>Kitchen</h4>
+                </div>
+                <div class="category-card 3d-hover" onclick="openCategory('Toys')">
+                    <div class="image-wrapper pop-out">
+                        <img src="https://images.pexels.com/photos/3663060/pexels-photo-3663060.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Toys">
+                    </div>
+                    <h4>Toys</h4>
+                </div>
+            </div>
+        </section>
+
+        <section id="featured" class="featured-section">
+            <h3 class="section-title">Featured Artistry</h3>
+            <div class="product-grid" id="featured-products-grid">
+
+                <!-- Product 1 -->
+                <div class="product-card 3d-hover" data-name="Sapphire Royal Necklace">
+                    <div class="product-image-container pop-out" style="cursor:pointer;" onclick="openProductDetail('Sapphire Royal Necklace')">
+                        <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this, 'Sapphire Royal Necklace', '₹49,900', 49900, 'https://images.pexels.com/photos/177332/pexels-photo-177332.jpeg?auto=compress&cs=tinysrgb&w=600')">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <img src="https://images.pexels.com/photos/177332/pexels-photo-177332.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sapphire Necklace">
+                    </div>
+                    <div class="product-info pop-out">
+                        <h4>Sapphire Royal Necklace</h4>
+                        <p class="price">₹49,900</p>
+
+                        <div class="product-actions">
+                            <div class="card-add-container">
+                                <button class="btn-add-cart" onclick="handleCardAdd('Sapphire Royal Necklace', '₹49,900', 49900, 'https://images.pexels.com/photos/177332/pexels-photo-177332.jpeg?auto=compress&cs=tinysrgb&w=600')">
+                                    <i class="fas fa-shopping-bag"></i> Add to Cart
+                                </button>
+                            </div>
+                            <button class="btn-primary" onclick="buyNow('Sapphire Royal Necklace', '₹49,900', 49900, 'https://images.pexels.com/photos/177332/pexels-photo-177332.jpeg?auto=compress&cs=tinysrgb&w=600')">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card 3d-hover" data-name="Premium Gold Cutlery">
+                    <div class="product-image-container pop-out" style="cursor:pointer;" onclick="openProductDetail('Premium Gold Cutlery')">
+                        <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this, 'Premium Gold Cutlery', '₹12,000', 12000, 'https://images.pexels.com/photos/4226876/pexels-photo-4226876.jpeg?auto=compress&cs=tinysrgb&w=600')">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <img src="https://images.pexels.com/photos/4226876/pexels-photo-4226876.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gold Cutlery">
+                    </div>
+                    <div class="product-info pop-out">
+                        <h4>Premium Gold Cutlery</h4>
+                        <p class="price">₹12,000</p>
+
+                        <div class="product-actions">
+                            <div class="card-add-container">
+                                <button class="btn-add-cart" onclick="handleCardAdd('Premium Gold Cutlery', '₹12,000', 12000, 'https://images.pexels.com/photos/4226876/pexels-photo-4226876.jpeg?auto=compress&cs=tinysrgb&w=600')">
+                                    <i class="fas fa-shopping-bag"></i> Add to Cart
+                                </button>
+                            </div>
+                            <button class="btn-primary" onclick="buyNow('Premium Gold Cutlery', '₹12,000', 12000, 'https://images.pexels.com/photos/4226876/pexels-photo-4226876.jpeg?auto=compress&cs=tinysrgb&w=600')">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card 3d-hover" data-name="Velvet Accent Chair">
+                    <div class="product-image-container pop-out" style="cursor:pointer;" onclick="openProductDetail('Velvet Accent Chair')">
+                        <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this, 'Velvet Accent Chair', '₹25,000', 25000, 'https://images.pexels.com/photos/1841143/pexels-photo-1841143.jpeg?auto=compress&cs=tinysrgb&w=600')">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <img src="https://images.pexels.com/photos/1841143/pexels-photo-1841143.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Velvet Chair">
+                    </div>
+                    <div class="product-info pop-out">
+                        <h4>Velvet Accent Chair</h4>
+                        <p class="price">₹25,000</p>
+
+                        <div class="product-actions">
+                            <div class="card-add-container">
+                                <button class="btn-add-cart" onclick="handleCardAdd('Velvet Accent Chair', '₹25,000', 25000, 'https://images.pexels.com/photos/1841143/pexels-photo-1841143.jpeg?auto=compress&cs=tinysrgb&w=600')">
+                                    <i class="fas fa-shopping-bag"></i> Add to Cart
+                                </button>
+                            </div>
+                            <button class="btn-primary" onclick="buyNow('Velvet Accent Chair', '₹25,000', 25000, 'https://images.pexels.com/photos/1841143/pexels-photo-1841143.jpeg?auto=compress&cs=tinysrgb&w=600')">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card 3d-hover" data-name="Artisan Wooden Toy Train">
+                    <div class="product-image-container pop-out" style="cursor:pointer;" onclick="openProductDetail('Artisan Wooden Toy Train')">
+                        <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this, 'Artisan Wooden Toy Train', '₹4,500', 4500, 'https://images.pexels.com/photos/2102587/pexels-photo-2102587.jpeg?auto=compress&cs=tinysrgb&w=600')">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <img src="https://images.pexels.com/photos/2102587/pexels-photo-2102587.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Wooden Toy">
+                    </div>
+                    <div class="product-info pop-out">
+                        <h4>Artisan Wooden Toy Train</h4>
+                        <p class="price">₹4,500</p>
+
+                        <div class="product-actions">
+                            <div class="card-add-container">
+                                <button class="btn-add-cart" onclick="handleCardAdd('Artisan Wooden Toy Train', '₹4,500', 4500, 'https://images.pexels.com/photos/2102587/pexels-photo-2102587.jpeg?auto=compress&cs=tinysrgb&w=600')">
+                                    <i class="fas fa-shopping-bag"></i> Add to Cart
+                                </button>
+                            </div>
+                            <button class="btn-primary" onclick="buyNow('Artisan Wooden Toy Train', '₹4,500', 4500, 'https://images.pexels.com/photos/2102587/pexels-photo-2102587.jpeg?auto=compress&cs=tinysrgb&w=600')">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Product Reels Section -->
+        <section id="reels" class="reels-section">
+            <h3 class="section-title">Discover in Motion</h3>
+            <div class="reels-container">
+                <div class="reel-card 3d-hover" onclick="showToast('Loading Reel 1...')">
+                    <img src="https://images.pexels.com/photos/943150/pexels-photo-943150.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Reel 1" class="reel-thumbnail">
+                    <div class="reel-overlay">
+                        <i class="fas fa-play-circle reel-play"></i>
+                        <div class="reel-info">
+                            <h4>Luxury Rings</h4>
+                            <p>Tap to watch <i class="fas fa-eye"></i> 12k</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reel-card 3d-hover" onclick="showToast('Loading Reel 2...')">
+                    <img src="https://images.pexels.com/photos/6620864/pexels-photo-6620864.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Reel 2" class="reel-thumbnail">
+                    <div class="reel-overlay">
+                        <i class="fas fa-play-circle reel-play"></i>
+                        <div class="reel-info">
+                            <h4>Modern Interiors</h4>
+                            <p>Tap to watch <i class="fas fa-eye"></i> 34k</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reel-card 3d-hover" onclick="showToast('Loading Reel 3...')">
+                    <img src="https://images.pexels.com/photos/2583852/pexels-photo-2583852.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Reel 3" class="reel-thumbnail">
+                    <div class="reel-overlay">
+                        <i class="fas fa-play-circle reel-play"></i>
+                        <div class="reel-info">
+                            <h4>Artisan Toys</h4>
+                            <p>Tap to watch <i class="fas fa-eye"></i> 8.5k</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reel-card 3d-hover" onclick="showToast('Loading Reel 4...')">
+                    <img src="https://images.pexels.com/photos/5847427/pexels-photo-5847427.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Reel 4" class="reel-thumbnail">
+                    <div class="reel-overlay">
+                        <i class="fas fa-play-circle reel-play"></i>
+                        <div class="reel-info">
+                            <h4>Premium Gifts</h4>
+                            <p>Tap to watch <i class="fas fa-eye"></i> 22k</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Testimonials Section -->
+        <section id="testimonials" class="testimonials-section">
+            <h3 class="section-title">Words of Elegance</h3>
+            <div class="testimonials-container">
+                <div class="testimonial-card 3d-hover">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="quote">"The Sapphire Necklace is absolutely breathtaking. The quality is unmatched and delivery was perfectly secure."</p>
+                    <div class="author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Priya K.">
+                        <div>
+                            <h4>Priya K.</h4>
+                            <span>Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card 3d-hover">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="quote">"Ordered the Gold Cutlery for our anniversary dinner. It feels incredibly premium and heavy in the hand. Love it!"</p>
+                    <div class="author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Arjun S.">
+                        <div>
+                            <h4>Arjun S.</h4>
+                            <span>Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card 3d-hover">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="quote">"Sahi Nila has the most curated collection of home decor. The velvet chair totally transformed my living room."</p>
+                    <div class="author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Anita M.">
+                        <div>
+                            <h4>Anita M.</h4>
+                            <span>Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div> <!-- END OF MAIN VIEW -->
+
+    <!-- CATEGORY INNER VIEW -->
+    <div id="category-view" style="display: none; padding: 4rem 5%; min-height: 80vh;">
+        <button class="btn-secondary back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back to Home</button>
+        <h2 id="category-view-title" class="section-title" style="margin-top: 2rem;">Collection Name</h2>
+
+        <div class="product-grid" id="category-products-container">
+            <div class="product-card 3d-hover" data-name="Exclusive Collection Item">
+                <div class="product-image-container pop-out" style="cursor:pointer;" onclick="openProductDetail('Sapphire Royal Necklace')">
+                    <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this, 'Exclusive Collection Item', '₹15,000', 15000, 'https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg?auto=compress&cs=tinysrgb&w=600')">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <img src="https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Exclusive Item">
+                </div>
+                <div class="product-info pop-out">
+                    <h4>Exclusive Collection Item</h4>
+                    <p class="price">₹15,000</p>
+
+                    <div class="product-actions">
+                        <div class="card-add-container">
+                            <button class="btn-add-cart" onclick="handleCardAdd('Exclusive Collection Item', '₹15,000', 15000, 'https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg?auto=compress&cs=tinysrgb&w=600')">
+                                <i class="fas fa-shopping-bag"></i> Add to Cart
+                            </button>
+                        </div>
+                        <button class="btn-primary" onclick="buyNow('Exclusive Collection Item', '₹15,000', 15000, 'https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg?auto=compress&cs=tinysrgb&w=600')">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HIGH-END DEDICATED PRODUCT DETAIL PAGE VIEW (PDP) -->
+    <div id="product-detail-view" style="display: none; padding: 3rem 5%; min-height: 90vh;">
+        <!-- Navigation Header -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 10px;">
+            <button class="btn-secondary back-btn" onclick="goHome()" style="margin-bottom: 0;"><i class="fas fa-arrow-left"></i> Back to Gallery</button>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">
+                <a href="javascript:void(0)" onclick="goHome()" style="color: var(--text-muted); text-decoration: none;">Home</a> /
+                <span id="pdp-breadcrumb-category">Jewels</span> /
+                <strong id="pdp-breadcrumb-name" style="color: var(--text-main);">Product Name</strong>
+            </p>
+        </div>
+
+        <!-- PDP Grid (Gallery Left + Info Right) -->
+        <div class="pdp-grid">
+            <!-- Left Column: Gallery & Video Preview -->
+            <div class="pdp-gallery-col">
+                <div class="pdp-main-media 3d-hover">
+                    <img id="pdp-main-img" src="" alt="Main Product Image">
+                </div>
+                <!-- Interactive Thumbnails Strip -->
+                <div class="pdp-thumbs-strip" id="pdp-thumbs-container">
+                    <!-- Dynamic Thumbnails Injected Here -->
+                </div>
+            </div>
+
+            <!-- Right Column: Details & Actions -->
+            <div class="pdp-info-col">
+                <span id="pdp-category-badge" class="pdp-badge">LUXURY COLLECTION</span>
+                <h1 id="pdp-title" class="pdp-title">Product Title</h1>
+
+                <div class="stars qv-stars" style="margin-bottom: 0.8rem;">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <span id="pdp-reviews-count" style="color: var(--text-muted); font-size: 0.9rem; margin-left: 8px;">(128 Reviews)</span>
+                </div>
+
+                <div class="pdp-price-row">
+                    <span id="pdp-price" class="price" style="font-size: 2.2rem;">₹0</span>
+                    <span class="stock-badge"><i class="fas fa-check-circle"></i> In Stock & Ready to Ship</span>
+                </div>
+
+                <p id="pdp-desc" class="pdp-desc-text">Detailed description goes here...</p>
+
+                <!-- Bullet Features -->
+                <ul id="pdp-features-list" class="pdp-features-list">
+                    <!-- Dynamic Bullets -->
+                </ul>
+
+                <!-- PDP Actions -->
+                <div class="pdp-actions-box">
+                    <div class="pdp-qty-selector">
+                        <button onclick="pdpChangeQty(-1)">-</button>
+                        <span id="pdp-qty-val">1</span>
+                        <button onclick="pdpChangeQty(1)">+</button>
+                    </div>
+                    <button id="pdp-add-cart-btn" class="btn-secondary" style="flex: 2; padding: 14px 20px;">
+                        <i class="fas fa-shopping-bag"></i> Add to Cart
+                    </button>
+                    <button id="pdp-buy-now-btn" class="btn-primary" style="flex: 2; padding: 14px 20px;">
+                        Buy Now
+                    </button>
+                    <button id="pdp-wishlist-btn" class="wishlist-btn" style="position: static; width: 50px; height: 50px;" title="Save to Wishlist">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+
+                <!-- Guarantee Badges -->
+                <div class="trust-badges-row">
+                    <div class="trust-item"><i class="fas fa-shield-alt"></i> <span>100% Authentic</span></div>
+                    <div class="trust-item"><i class="fas fa-truck-fast"></i> <span>Free Express Delivery</span></div>
+                    <div class="trust-item"><i class="fas fa-undo"></i> <span>30-Day Easy Returns</span></div>
+                </div>
+
+                <!-- Tabs & Specifications -->
+                <div class="pdp-tabs-container">
+                    <div class="pdp-tabs-header">
+                        <button class="pdp-tab-btn active" onclick="switchPdpTab(this, 'pdp-tab-specs')">Specifications</button>
+                        <button class="pdp-tab-btn" onclick="switchPdpTab(this, 'pdp-tab-shipping')">Shipping & Packaging</button>
+                    </div>
+                    <div id="pdp-tab-specs" class="pdp-tab-content active">
+                        <table id="pdp-specs-table" class="pdp-specs-table">
+                            <!-- Injected Table Rows -->
+                        </table>
+                    </div>
+                    <div id="pdp-tab-shipping" class="pdp-tab-content" style="display: none;">
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.8;">
+                            Insured express dispatch within 24 hours. Delivered across India in 2-4 business days in signature Sahi Nila luxury gift packaging with tamper-evident seals.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS & SIDEBARS -->
+    <div id="overlay" class="modal-overlay" style="display: none;" onclick="closeModals()"></div>
+
+    <!-- PROFILE MODAL -->
+    <div id="profile-modal" class="modal glass-panel-modal" style="display: none;">
+        <div style="text-align: center;">
+            <div class="profile-avatar"><i class="fas fa-user-tie"></i></div>
+            <h3>Welcome, Guest</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Sign in to unlock exclusive gallery offers.</p>
+            <p style="font-size: 0.85rem; color: var(--accent-gold); margin-bottom: 1.5rem;">
+                <i class="fas fa-envelope"></i> sahinila.support@gmail.com
+            </p>
+        </div>
+        <button class="btn-primary" style="width: 100%; margin-bottom: 1rem;" onclick="closeModals()">Sign In</button>
+        <button class="btn-secondary" onclick="closeModals()">Create Account</button>
+    </div>
+
+    <!-- WISHLIST SIDEBAR -->
+    <div id="wishlist-sidebar" class="sidebar glass-panel-modal" style="display: none;">
+        <div class="cart-header">
+            <h3><i class="fas fa-heart" style="color: #e74c3c;"></i> Your Wishlist (<span id="wishlist-header-count">0</span>)</h3>
+            <button class="close-btn" onclick="closeModals()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-body" id="wishlist-items-container">
+            <!-- Dynamic Wishlist Items -->
+        </div>
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <div id="cart-sidebar" class="sidebar glass-panel-modal" style="display: none;">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag"></i> Your Cart (<span id="cart-header-count">0</span>)</h3>
+            <button class="close-btn" onclick="closeModals()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-body" id="cart-items-container">
+            <!-- Dynamic Cart Items -->
+        </div>
+        <div class="cart-footer">
+            <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 1rem; font-size: 1.2rem;">
+                <span>Total:</span>
+                <span id="cart-total-price" class="price">₹0</span>
+            </div>
+            <button class="btn-primary" style="width: 100%;" onclick="checkoutCart()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="javascript:void(0)" onclick="showToast('Opening WhatsApp Chat...')" class="whatsapp-float 3d-hover" title="Chat with us!">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Beautiful Toast Notification -->
+    <div id="toast-notification" class="toast-popup">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Message</span>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h2>Sahi Nila <span>Gallery</span></h2>
+            <p>Bringing luxury and elegance to your everyday life.</p>
+
+            <!-- OFFICIAL SUPPORT CONTACT LINKS -->
+            <div class="footer-contact-info">
+                <a href="mailto:sahinila.support@gmail.com" class="footer-contact-item">
+                    <i class="fas fa-envelope"></i> sahinila.support@gmail.com
+                </a>
+                <a href="javascript:void(0)" onclick="showToast('Opening WhatsApp Chat...')" class="footer-contact-item">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Concierge
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Sahi Nila Gallery. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- INLINE JAVASCRIPT FOR DYNAMIC CARD STEPPERS, CART, WISHLIST, SEARCH & MODALS -->
+    <script>
+        // RICH SAMPLE PRODUCTS DATABASE FOR DETAIL PAGE
+        const productsData = {
+            'Sapphire Royal Necklace': {
+                name: 'Sapphire Royal Necklace',
+                category: 'Jewels',
+                priceStr: '₹49,900',
+                numericPrice: 49900,
+                rating: '5.0',
+                reviews: 128,
+                images: [
+                    'https://images.pexels.com/photos/177332/pexels-photo-177332.jpeg?auto=compress&cs=tinysrgb&w=800',
+                    'https://images.pexels.com/photos/2735970/pexels-photo-2735970.jpeg?auto=compress&cs=tinysrgb&w=800',
+                    'https://images.pexels.com/photos/1458800/pexels-photo-1458800.jpeg?auto=compress&cs=tinysrgb&w=800'
+                ],
+                videoThumb: 'https://images.pexels.com/photos/943150/pexels-photo-943150.jpeg?auto=compress&cs=tinysrgb&w=800',
+                shortDesc: 'Exquisite royal sapphire set in 18k white gold. Handcrafted by master artisans in Jaipur to deliver unrivaled brilliance and regal elegance.',
+                features: [
+                    '18K Solid White Gold Setting',
+                    'Natural Unheated Royal Blue Sapphire (4.5 Carats)',
+                    'Conflict-Free VVS1 Diamond Accents',
+                    'Includes BIS Hallmarked Certificate of Authenticity'
+                ],
+                specs: {
+                    'Material': '18K White Gold & Royal Sapphire',
+                    'Gemstone Weight': '4.5 Carats Sapphire',
+                    'Chain Length': '18 Inches (Adjustable)',
+                    'Origin': 'Handcrafted in Jaipur, India'
+                }
+            },
+            'Premium Gold Cutlery': {
+                name: 'Premium Gold Cutlery',
+                category: 'Kitchen',
+                priceStr: '₹12,000',
+                numericPrice: 12000,
+                rating: '4.9',
+                reviews: 84,
+                images: [
+                    'https://images.pexels.com/photos/4226876/pexels-photo-4226876.jpeg?auto=compress&cs=tinysrgb&w=800',
+                    'https://images.pexels.com/photos/3184183/pexels-photo-3184183.jpeg?auto=compress&cs=tinysrgb&w=800',
+                    'https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg?auto=compress&cs=tinysrgb&w=800'
+                ],
+                videoThumb: 'https://images.pexels.com/photos/6620864/pexels-photo-6620864.jpeg?auto=compress&cs=tinysrgb&w=800',
+                shortDesc: 'Elevate your dining experience with this 24-piece titanium-plated gold cutlery set. Perfectly weighted, corrosion-resistant, and mirror-polished.',
+                features: [
+                    '24-Piece Set (6 Dinner Knives, 6 Forks, 6 Spoons, 6 Tea Spoons)',
+                    'Food-Grade 304 Stainless Steel with Titanium Gold PVD Coating',
+                    'Ergonomic Weighted Handles for Maximum Comfort',
+                    'Rust-Proof & Dishwasher Safe'
+                ],
+                specs: {
+                    'Material': '304 Stainless Steel & Titanium Coating',
+                    'Set Count': '24 Pieces (Serves 6)',
+                    'Finish': 'Mirror Polish Gold',
+                    'Care': 'Dishwasher Safe (Hand wash recommended)'
+                }
+            },
+            'Velvet Accent Chair': {
+                name: 'Velvet Accent Chair',
+                category: 'Home Decor',
+                priceStr: '₹25,000',
+                numericPrice: 25000,
+                rating: '4.8',
+                reviews: 62,
+                images: [
+                    'https://images.pexels.com/photos/1841143/pexels-photo-1841143.jpeg?auto=compress&cs=tinysrgb&w=800',
+                    'https://images.pexels.com/photos/1090638/pexels-photo-1090638.jpeg?auto=compress&cs=tinysrgb&w=800',
+                    'https://images.pexels.com/photos/2082087/pexels-photo-2082087.jpeg?auto=compress&cs=tinysrgb&w=800'
+                ],
+                videoThumb: 'https://images.pexels.com/photos/6620864/pexels-photo-6620864.jpeg?auto=compress&cs=tinysrgb&w=800',
+                shortDesc: 'Luxurious deep velvet paired with golden brass legs. Designed for maximum ergonomic comfort and high-end aesthetic appeal in living spaces.',
+                features: [
+                    'Plush High-Density Foam Cushioning',
+                    'Stain-Resistant Premium Velvet Upholstery',
+                    'Solid Stainless Steel Brass-Plated Legs',
+                    'Supports up to 150 kg'
+                ],
+                specs: {
+                    'Dimensions': '32" W x 30" D x 34" H',
+                    'Upholstery': 'Royal Blue Velvet',
+                    'Frame': 'Kiln-Dried Hardwood & Metal',
+                    'Assembly': 'Pre-Assembled (Legs attached)'
+                }
+            },
+            'Artisan Wooden Toy Train': {
+                name: 'Artisan Wooden Toy Train',
+                category: 'Toys',
+                priceStr: '₹4,500',
+                numericPrice: 4500,
+                rating: '5.0',
+                reviews: 45,
+                images: [
+                    'https://images.pexels.com/photos/2102587/pexels-photo-2102587.jpeg?auto=compress&cs=tinysrgb&w=800',
+                    'https://images.pexels.com/photos/3663060/pexels-photo-3663060.jpeg?auto=compress&cs=tinysrgb&w=800',
+                    'https://images.pexels.com/photos/2583852/pexels-photo-2583852.jpeg?auto=compress&cs=tinysrgb&w=800'
+                ],
+                videoThumb: 'https://images.pexels.com/photos/2583852/pexels-photo-2583852.jpeg?auto=compress&cs=tinysrgb&w=800',
+                shortDesc: 'Hand-carved mahogany wooden train set. Finished with non-toxic organic beeswax polish, perfectly safe and built to last generations.',
+                features: [
+                    'Handcrafted from Sustainably Sourced Mahogany Wood',
+                    '100% Non-Toxic Beeswax Polish Finish',
+                    'Smooth Rounded Edges Safe for Toddlers',
+                    'Magnetic Interlocking Train Cars'
+                ],
+                specs: {
+                    'Material': 'Solid Mahogany Wood',
+                    'Age Group': '3+ Years',
+                    'Finish': 'Organic Beeswax & Lacquer',
+                    'Dimensions': '18" Total Train Length'
+                }
+            }
+        };
+
+        // GLOBAL STATE
+        let cart = [];
+        let wishlist = [];
+        let pdpCurrentQty = 1;
+
+        // --- MODERN DYNAMIC STEPPER ON PRODUCT CARDS ---
+        function handleCardAdd(name, priceStr, numericPrice, image) {
+            addToCart(name, priceStr, numericPrice, image);
+        }
+
+        function stepCardCart(name, delta) {
+            changeQty(name, delta);
+        }
+
+        function syncCardSteppers() {
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name');
+                if (!name) return;
+
+                const addContainer = card.querySelector('.card-add-container');
+                if (!addContainer) return;
+
+                const item = cart.find(i => i.name === name);
+
+                if (item && item.qty > 0) {
+                    // Item is in cart -> Show Active Stepper (- QTY +)
+                    addContainer.innerHTML = `
+                        <div class="active-card-stepper">
+                            <button onclick="event.stopPropagation(); stepCardCart('${item.name}', -1)">-</button>
+                            <span class="qty-count">${item.qty}</span>
+                            <button onclick="event.stopPropagation(); stepCardCart('${item.name}', 1)">+</button>
+                        </div>
+                    `;
+                } else {
+                    // Item not in cart -> Restore "Add to Cart" button
+                    const pData = productsData[name] || { priceStr: '₹15,000', numericPrice: 15000, images: ['https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg?auto=compress&cs=tinysrgb&w=600'] };
+                    addContainer.innerHTML = `
+                        <button class="btn-add-cart" onclick="event.stopPropagation(); handleCardAdd('${name}', '${pData.priceStr}', ${pData.numericPrice}, '${pData.images[0]}')">
+                            <i class="fas fa-shopping-bag"></i> Add to Cart
+                        </button>
+                    `;
+                }
+            });
+        }
+
+        // --- PRODUCT DETAIL PAGE (PDP) CONTROLLER ---
+        function openProductDetail(productName) {
+            const data = productsData[productName] || {
+                name: productName,
+                category: 'Gallery Item',
+                priceStr: '₹15,000',
+                numericPrice: 15000,
+                rating: '5.0',
+                reviews: 90,
+                images: ['https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg?auto=compress&cs=tinysrgb&w=800'],
+                videoThumb: 'https://images.pexels.com/photos/943150/pexels-photo-943150.jpeg?auto=compress&cs=tinysrgb&w=800',
+                shortDesc: 'An exclusive masterpiece available in our premium collections.',
+                features: ['Handcrafted Quality', 'Premium Materials', 'Certified Authentic'],
+                specs: { 'Collection': 'Sahi Nila Exclusive', 'Delivery': 'Free Express Courier' }
+            };
+
+            // Hide other views, show PDP
+            document.getElementById('main-view').style.display = 'none';
+            document.getElementById('category-view').style.display = 'none';
+            document.getElementById('product-detail-view').style.display = 'block';
+            window.scrollTo(0, 0);
+
+            // Populate Text & Breadcrumbs
+            document.getElementById('pdp-breadcrumb-category').innerText = data.category;
+            document.getElementById('pdp-breadcrumb-name').innerText = data.name;
+            document.getElementById('pdp-category-badge').innerText = 'EXCLUSIVE ' + data.category.toUpperCase();
+            document.getElementById('pdp-title').innerText = data.name;
+            document.getElementById('pdp-reviews-count').innerText = `(${data.reviews} Reviews)`;
+            document.getElementById('pdp-price').innerText = data.priceStr;
+            document.getElementById('pdp-desc').innerText = data.shortDesc;
+
+            // Populate Gallery & Media
+            const mainImg = document.getElementById('pdp-main-img');
+            mainImg.src = data.images[0];
+
+            const thumbsContainer = document.getElementById('pdp-thumbs-container');
+            let thumbsHtml = '';
+
+            // Image Thumbnails
+            data.images.forEach((imgUrl, idx) => {
+                thumbsHtml += `
+                    <div class="pdp-thumb ${idx === 0 ? 'active' : ''}" onclick="switchMainMedia(this, '${imgUrl}', false)">
+                        <img src="${imgUrl}" alt="Thumb ${idx + 1}">
+                    </div>
+                `;
+            });
+
+            // Reel Video Preview Thumbnail
+            if (data.videoThumb) {
+                thumbsHtml += `
+                    <div class="pdp-thumb" onclick="switchMainMedia(this, '${data.videoThumb}', true)">
+                        <img src="${data.videoThumb}" alt="Video Reel">
+                        <i class="fas fa-play-circle pdp-reel-badge"></i>
+                    </div>
+                `;
+            }
+            thumbsContainer.innerHTML = thumbsHtml;
+
+            // Populate Features Bullets
+            const featuresList = document.getElementById('pdp-features-list');
+            featuresList.innerHTML = data.features.map(f => `<li>${f}</li>`).join('');
+
+            // Populate Specs Table
+            const specsTable = document.getElementById('pdp-specs-table');
+            let specsHtml = '';
+            for (let [k, v] of Object.entries(data.specs)) {
+                specsHtml += `<tr><td>${k}</td><td>${v}</td></tr>`;
+            }
+            specsTable.innerHTML = specsHtml;
+
+            // Reset Quantity
+            pdpCurrentQty = 1;
+            document.getElementById('pdp-qty-val').innerText = '1';
+
+            // Wire Buttons
+            const addCartBtn = document.getElementById('pdp-add-cart-btn');
+            const buyNowBtn = document.getElementById('pdp-buy-now-btn');
+            const wishlistBtn = document.getElementById('pdp-wishlist-btn');
+
+            addCartBtn.onclick = () => {
+                for(let i=0; i<pdpCurrentQty; i++) {
+                    addToCart(data.name, data.priceStr, data.numericPrice, data.images[0], false);
+                }
+                showToast(`${pdpCurrentQty} x ${data.name} added to Cart!`);
+            };
+            buyNowBtn.onclick = () => {
+                addToCart(data.name, data.priceStr, data.numericPrice, data.images[0], false);
+                openModal('cart-sidebar');
+            };
+
+            // Sync wishlist button state
+            const inWishlist = wishlist.some(i => i.name === data.name);
+            const wIcon = wishlistBtn.querySelector('i');
+            if(inWishlist) {
+                wIcon.className = 'fas fa-heart';
+                wishlistBtn.classList.add('active');
+            } else {
+                wIcon.className = 'far fa-heart';
+                wishlistBtn.classList.remove('active');
+            }
+            wishlistBtn.onclick = () => toggleWishlist(wishlistBtn, data.name, data.priceStr, data.numericPrice, data.images[0]);
+        }
+
+        function switchMainMedia(thumbEl, mediaUrl, isVideo) {
+            document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.remove('active'));
+            thumbEl.classList.add('active');
+
+            const mainImg = document.getElementById('pdp-main-img');
+            mainImg.src = mediaUrl;
+            if(isVideo) {
+                showToast("Playing Motion Reel Preview...");
+            }
+        }
+
+        function pdpChangeQty(delta) {
+            pdpCurrentQty += delta;
+            if(pdpCurrentQty < 1) pdpCurrentQty = 1;
+            document.getElementById('pdp-qty-val').innerText = pdpCurrentQty;
+        }
+
+        function switchPdpTab(btnEl, tabId) {
+            document.querySelectorAll('.pdp-tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.pdp-tab-content').forEach(c => c.style.display = 'none');
+
+            btnEl.classList.add('active');
+            document.getElementById(tabId).style.display = 'block';
+        }
+
+        // --- CART SYSTEM ---
+        function addToCart(name, priceStr, numericPrice, image, triggerToast = true) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ name, priceStr, numericPrice, image, qty: 1 });
+            }
+            updateCartUI();
+            if (triggerToast) {
+                showToast(name + " added to Cart!");
+            }
+        }
+
+        function buyNow(name, priceStr, numericPrice, image) {
+            addToCart(name, priceStr, numericPrice, image, false);
+            openModal('cart-sidebar');
+        }
+
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            updateCartUI();
+            showToast("Item removed from Cart");
+        }
+
+        function changeQty(name, delta) {
+            const item = cart.find(item => item.name === name);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    removeFromCart(name);
+                    return;
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+            const countEl = document.getElementById('cart-count');
+            const headerCountEl = document.getElementById('cart-header-count');
+
+            let totalSum = 0;
+            let totalItems = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; color: var(--text-muted); margin-top: 3rem;">
+                        <i class="fas fa-box-open fa-3x" style="margin-bottom: 1rem;"></i>
+                        <p>Your cart is empty.</p>
+                        <p style="font-size: 0.9rem;">Add some premium items!</p>
+                    </div>`;
+            } else {
+                let html = '';
+                cart.forEach(item => {
+                    totalSum += item.numericPrice * item.qty;
+                    totalItems += item.qty;
+                    html += `
+                        <div class="cart-item-row">
+                            <img src="${item.image}" alt="${item.name}">
+                            <div class="cart-item-details">
+                                <h4>${item.name}</h4>
+                                <p class="price">${item.priceStr}</p>
+                                <div class="cart-item-qty">
+                                    <button onclick="changeQty('${item.name}', -1)">-</button>
+                                    <span>${item.qty}</span>
+                                    <button onclick="changeQty('${item.name}', 1)">+</button>
+                                </div>
+                            </div>
+                            <button class="cart-remove-btn" onclick="removeFromCart('${item.name}')">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            }
+
+            if(totalEl) totalEl.innerText = "₹" + totalSum.toLocaleString('en-IN');
+            if(countEl) countEl.innerText = totalItems;
+            if(headerCountEl) headerCountEl.innerText = totalItems;
+
+            // Sync Steppers on Product Cards
+            syncCardSteppers();
+        }
+
+        function checkoutCart() {
+            if(cart.length === 0) {
+                showToast("Your cart is empty!");
+            } else {
+                showToast("Proceeding to Checkout!");
+                closeModals();
+            }
+        }
+
+        // --- WISHLIST SYSTEM ---
+        function toggleWishlist(btn, name, priceStr, numericPrice, image) {
+            const icon = btn.querySelector('i');
+            const idx = wishlist.findIndex(item => item.name === name);
+
+            if (idx > -1) {
+                wishlist.splice(idx, 1);
+                icon.className = 'far fa-heart';
+                btn.classList.remove('active');
+                showToast("Removed from Wishlist");
+            } else {
+                wishlist.push({ name, priceStr, numericPrice, image });
+                icon.className = 'fas fa-heart';
+                btn.classList.add('active');
+                showToast(name + " saved to Wishlist!");
+            }
+            updateWishlistUI();
+        }
+
+        function removeFromWishlist(name) {
+            const idx = wishlist.findIndex(item => item.name === name);
+            if (idx > -1) {
+                wishlist.splice(idx, 1);
+                showToast("Removed from Wishlist");
+            }
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                if (card.getAttribute('data-name') === name) {
+                    const btn = card.querySelector('.wishlist-btn');
+                    if (btn) {
+                        btn.querySelector('i').className = 'far fa-heart';
+                        btn.classList.remove('active');
+                    }
+                }
+            });
+            updateWishlistUI();
+        }
+
+        function moveWishlistToCart(name, priceStr, numericPrice, image) {
+            addToCart(name, priceStr, numericPrice, image);
+            removeFromWishlist(name);
+        }
+
+        function updateWishlistUI() {
+            const container = document.getElementById('wishlist-items-container');
+            const countEl = document.getElementById('wishlist-count');
+            const headerCountEl = document.getElementById('wishlist-header-count');
+
+            if (wishlist.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; color: var(--text-muted); margin-top: 3rem;">
+                        <i class="far fa-heart fa-3x" style="margin-bottom: 1rem; color: #e74c3c;"></i>
+                        <p>Your Wishlist is empty.</p>
+                        <p style="font-size: 0.9rem;">Tap the heart on items you love!</p>
+                    </div>`;
+            } else {
+                let html = '';
+                wishlist.forEach(item => {
+                    html += `
+                        <div class="cart-item-row">
+                            <img src="${item.image}" alt="${item.name}">
+                            <div class="cart-item-details">
+                                <h4>${item.name}</h4>
+                                <p class="price">${item.priceStr}</p>
+                                <button class="btn-primary" style="padding: 6px 14px; font-size: 0.75rem; margin-top: 6px;" onclick="moveWishlistToCart('${item.name}', '${item.priceStr}', ${item.numericPrice}, '${item.image}')">
+                                    Move to Cart
+                                </button>
+                            </div>
+                            <button class="cart-remove-btn" onclick="removeFromWishlist('${item.name}')">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            }
+
+            if(countEl) countEl.innerText = wishlist.length;
+            if(headerCountEl) headerCountEl.innerText = wishlist.length;
+        }
+
+        // --- MODAL CONTROLS ---
+        function closeModals() {
+            const overlay = document.getElementById('overlay');
+            const profileModal = document.getElementById('profile-modal');
+            const cartSidebar = document.getElementById('cart-sidebar');
+            const wishlistSidebar = document.getElementById('wishlist-sidebar');
+
+            if(overlay) overlay.style.display = 'none';
+            if(profileModal) profileModal.style.transform = 'translate(-50%, -200%)';
+            if(cartSidebar) cartSidebar.style.transform = 'translateX(100%)';
+            if(wishlistSidebar) wishlistSidebar.style.transform = 'translateX(100%)';
+
+            setTimeout(() => {
+                if(profileModal) profileModal.style.display = 'none';
+                if(cartSidebar) cartSidebar.style.display = 'none';
+                if(wishlistSidebar) wishlistSidebar.style.display = 'none';
+            }, 300);
+        }
+
+        function openModal(modalId) {
+            const overlay = document.getElementById('overlay');
+            const modalEl = document.getElementById(modalId);
+            if(overlay) overlay.style.display = 'block';
+            if(modalEl) {
+                modalEl.style.display = 'flex';
+                setTimeout(() => {
+                    if (modalId === 'cart-sidebar' || modalId === 'wishlist-sidebar') {
+                        modalEl.style.transform = 'translateX(0)';
+                    } else {
+                        modalEl.style.transform = 'translate(-50%, -50%)';
+                    }
+                }, 10);
+            }
+        }
+
+        // --- CATEGORY NAV ---
+        function openCategory(name) {
+            document.getElementById('main-view').style.display = 'none';
+            document.getElementById('product-detail-view').style.display = 'none';
+            document.getElementById('category-view').style.display = 'block';
+            document.getElementById('category-view-title').innerHTML = name + ' <span>Collection</span>';
+            window.scrollTo(0,0);
+        }
+
+        function goHome() {
+            document.getElementById('category-view').style.display = 'none';
+            document.getElementById('product-detail-view').style.display = 'none';
+            document.getElementById('main-view').style.display = 'block';
+            window.scrollTo(0,0);
+        }
+
+        // --- TOASTS ---
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const msg = document.getElementById('toast-message');
+            if(toast && msg) {
+                msg.innerText = message;
+                toast.classList.add('show');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
+            }
+        }
+
+        // --- DOM LOAD INITIALIZERS ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize empty cart & wishlist
+            updateCartUI();
+            updateWishlistUI();
+
+            // Splash Screen
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                if(splash) {
+                    splash.style.opacity = '0';
+                    setTimeout(() => splash.style.display = 'none', 800);
+                }
+            }, 1500);
+
+            // Theme Toggle
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const htmlElement = document.documentElement;
+            if(themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    if (htmlElement.getAttribute('data-theme') === 'dark') {
+                        htmlElement.removeAttribute('data-theme');
+                        themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+                    } else {
+                        htmlElement.setAttribute('data-theme', 'dark');
+                        themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+                    }
+                });
+            }
+
+            // 3D Hover Tilt Effect
+            document.querySelectorAll('.3d-hover').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left, y = e.clientY - rect.top;
+                    const cX = rect.width / 2, cY = rect.height / 2;
+                    card.style.transform = `perspective(1500px) rotateX(${((y - cY) / cY) * -8}deg) rotateY(${((x - cX) / cX) * 8}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1500px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                });
+            });
+
+            // REAL-TIME SEARCH FILTER LOGIC
+            const liveSearchInput = document.getElementById('live-search-input');
+            if (liveSearchInput) {
+                liveSearchInput.addEventListener('input', (e) => {
+                    const query = e.target.value.toLowerCase().trim();
+                    const productCards = document.querySelectorAll('#featured-products-grid .product-card');
+
+                    productCards.forEach(card => {
+                        const title = card.querySelector('h4').innerText.toLowerCase();
+                        if (title.includes(query)) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
